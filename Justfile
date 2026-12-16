@@ -50,9 +50,9 @@ check: test-lean lint-js test-js
 # --- Distribution ---
 
 # Pack the JS package into dist/ and copy it into PROJECT/vendor/ (then depend on file:vendor/<tarball>)
-vendor project:
-    pnpm --dir js pack
-    mkdir -p "{{ project }}/vendor"
+vendor project: build-js
+    mkdir -p dist "{{ project }}/vendor"
+    pnpm --dir js pack --pack-destination "$PWD/dist"
     cp "$(ls -t dist/lean-twoslash-*.tgz | head -n 1)" "{{ project }}/vendor/"
 
 # --- Backlog board ---
