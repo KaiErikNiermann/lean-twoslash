@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# The gate: Lean tests, JS typecheck, lint, format and tests.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+just check

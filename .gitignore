@@ -1,0 +1,7 @@
+.scratch/
+/dist/
+LOG.md
+/backlog/
+js/node_modules/
+js/dist/
+lean/.lake/

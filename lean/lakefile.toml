@@ -1,0 +1,18 @@
+name = "leantwoslash"
+version = "0.1.0"
+defaultTargets = ["LeanTwoslash", "lean-twoslash", "Tests"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "LeanTwoslash"
+
+[[lean_lib]]
+name = "Tests"
+globs = ["Tests.+"]
+
+[[lean_exe]]
+name = "lean-twoslash"
+root = "Main"
+supportInterpreter = true

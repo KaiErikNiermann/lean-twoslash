@@ -1,0 +1,124 @@
+/*
+ * Colours for annotated Lean, in one cascade layer so a page's own rules win without
+ * specificity fights. A page rebinds the --lt-* inputs to its own tokens in one place.
+ * Identifiers are coloured by what Lean says they are (a constant, a local, a binder), not by a
+ * regex guess.
+ */
+@layer lean-twoslash {
+  .lt-code {
+    --lt-keyword: light-dark(#8a3ab9, #c792ea);
+    --lt-symbol: light-dark(#5c6370, #9aa5b4);
+    --lt-literal: light-dark(#a15c00, #f2b366);
+    --lt-comment: light-dark(#6a737d, #8b949e);
+    --lt-constant: light-dark(#005cc5, #79b8ff);
+    --lt-local: inherit;
+    --lt-binder: light-dark(#22863a, #85e89d);
+    --lt-error: light-dark(#cb2431, #f97583);
+    --lt-warning: light-dark(#b08800, #ffdf5d);
+    --lt-info: light-dark(#6a737d, #8b949e);
+    --lt-popup-bg: light-dark(#fff, #1f2328);
+    --lt-popup-fg: light-dark(#1f2328, #e6edf3);
+    --lt-popup-border: light-dark(#d0d7de, #3d444d);
+
+    font-variant-ligatures: contextual;
+  }
+
+  .lt-keyword {
+    color: var(--lt-keyword);
+    font-weight: 600;
+  }
+
+  .lt-symbol {
+    color: var(--lt-symbol);
+  }
+
+  .lt-literal {
+    color: var(--lt-literal);
+  }
+
+  .lt-comment,
+  .lt-doc {
+    color: var(--lt-comment);
+    font-style: italic;
+  }
+
+  .lt-ident[data-lt-role="constant"] {
+    color: var(--lt-constant);
+  }
+
+  .lt-ident[data-lt-role="local"] {
+    color: var(--lt-local);
+  }
+
+  .lt-ident[data-lt-role="binder"] {
+    color: var(--lt-binder);
+  }
+
+  .lt-ident {
+    position: relative;
+    border-radius: 2px;
+    cursor: help;
+  }
+
+  .lt-ident:hover,
+  .lt-ident:focus-visible {
+    background: color-mix(in srgb, currentcolor 12%, transparent);
+  }
+
+  .lt-ident:focus-visible {
+    outline: 2px solid currentcolor;
+    outline-offset: 1px;
+  }
+
+  [data-lt-diagnostic] {
+    text-decoration: underline wavy;
+    text-decoration-skip-ink: none;
+    text-underline-offset: 3px;
+  }
+
+  [data-lt-diagnostic="error"] {
+    text-decoration-color: var(--lt-error);
+  }
+
+  [data-lt-diagnostic="warning"] {
+    text-decoration-color: var(--lt-warning);
+  }
+
+  [data-lt-diagnostic="info"] {
+    text-decoration-color: var(--lt-info);
+  }
+
+  /* The popups of renderHtml({ popups: true }): shown while the identifier is hovered or
+     focused, so a page without script still shows types. */
+  .lt-popup {
+    position: absolute;
+    inset-block-start: calc(100% + 4px);
+    inset-inline-start: 0;
+    z-index: 1;
+    display: none;
+    inline-size: max-content;
+    max-inline-size: min(40rem, 90vw);
+    padding: 6px 8px;
+    border: 1px solid var(--lt-popup-border);
+    border-radius: 6px;
+    background: var(--lt-popup-bg);
+    color: var(--lt-popup-fg);
+    font-style: normal;
+    font-weight: 400;
+    white-space: pre-wrap;
+  }
+
+  .lt-ident:hover > .lt-popup,
+  .lt-ident:focus-visible > .lt-popup {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .lt-popup-name,
+  .lt-popup-doc {
+    font-family: system-ui, sans-serif;
+    font-size: 0.875em;
+    opacity: 0.8;
+  }
+}

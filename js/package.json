@@ -1,0 +1,44 @@
+{
+  "name": "lean-twoslash",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lean source annotated by Lean itself (tokens, hover types, docs, messages), as twoslash-protocol nodes or highlighted HTML",
+  "license": "UNLICENSED",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./lean-twoslash.css": "./src/lean-twoslash.css"
+  },
+  "files": [
+    "dist",
+    "src/lean-twoslash.css"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint --max-warnings 0 src test && prettier --check .",
+    "test": "vitest run",
+    "pack": "pnpm build && pnpm pack --pack-destination ../dist"
+  },
+  "dependencies": {
+    "twoslash-protocol": "^0.3.9"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-plugin-security": "^4.2.1",
+    "eslint-plugin-sonarjs": "^4.2.3",
+    "eslint-plugin-unicorn": "^81.0.2",
+    "fast-check": "^4.11.0",
+    "jsdom": "^31.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}
