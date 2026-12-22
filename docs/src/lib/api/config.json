@@ -1,0 +1,6 @@
+{
+  "tsconfig": "js/tsconfig.json",
+  "entries": {
+    "js/src/index.ts": "lean-twoslash"
+  }
+}

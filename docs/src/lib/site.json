@@ -1,0 +1,11 @@
+{
+  "name": "lean-twoslash",
+  "package": "lean-twoslash",
+  "description": "Lean source annotated by Lean itself, with hover types, docstrings and messages, for web pages.",
+  "dependency": "workspace",
+  "install": "pnpm add ./vendor/lean-twoslash-0.1.0.tgz",
+  "repository": "https://github.com/KaiErikNiermann/lean-twoslash",
+  "branch": "master",
+  "url": "https://kaierikniermann.github.io/lean-twoslash/",
+  "devPort": 5181
+}

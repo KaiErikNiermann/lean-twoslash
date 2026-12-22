@@ -1,0 +1,24 @@
+# Answers for the svelte-docs-template; `copier update` reads them. Change
+# an answer with `copier update --data key=value`, never by hand.
+_commit: 87bdb3d
+_src_path: /home/appulsauce/Projects/web-tooling/svelte-docs-template
+package_name: lean-twoslash
+project_name: lean-twoslash
+description: Lean source annotated by Lean itself, with hover types, docstrings and
+    messages, for web pages.
+github_repo: KaiErikNiermann/lean-twoslash
+default_branch: master
+library_dependency: workspace
+library_dir: js
+install_command: pnpm add ./vendor/lean-twoslash-0.1.0.tgz
+has_api: true
+api_entries:
+    src/index.ts: lean-twoslash
+api_tsconfig: tsconfig.json
+twoslash: true
+versioned_docs: false
+pages_workflow: false
+dev_port: 5181
+site_url: https://kaierikniermann.github.io/lean-twoslash/
+docs_dir: docs
+library_build: pnpm --dir ../js run build

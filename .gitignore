@@ -5,3 +5,4 @@ LOG.md
 js/node_modules/
 js/dist/
 lean/.lake/
+node_modules/

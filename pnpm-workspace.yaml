@@ -1,0 +1,5 @@
+# The library and its documentation site, as one pnpm workspace:
+# the site depends on the library as `workspace:*`.
+packages:
+  - js
+  - docs

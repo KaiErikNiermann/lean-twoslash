@@ -3,11 +3,13 @@ set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 default:
     @just --list
 
+import 'docs/docs.just'
+
 # --- Development setup ---
 
-# Install the JS package's dependencies
-setup:
-    pnpm --dir js install --frozen-lockfile
+# Install the JS package's and the docs site's dependencies, and the docs lint's semgrep
+setup: && docs-lint-venv
+    pnpm install --frozen-lockfile
 
 # --- Lean ---
 
@@ -49,7 +51,7 @@ lint-js:
 # --- Combined ---
 
 # Everything the pre-push hook runs
-check: test-lean lint-js test-js
+check: test-lean lint-js test-js docs-check
 
 # --- Distribution ---
 

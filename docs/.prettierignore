@@ -1,0 +1,11 @@
+build
+.svelte-kit
+node_modules
+src/lib/api/typedoc.json
+.semgrep
+.lint
+static
+# mdsvex pages: reflowed HTML inside components changes how they parse
+*.md
+# pnpm writes its own lockfile; a site that installs on its own has one here.
+pnpm-lock.yaml
