@@ -20,6 +20,11 @@
     --lt-popup-fg: light-dark(#1f2328, #e6edf3);
     --lt-popup-border: light-dark(#d0d7de, #3d444d);
 
+    /* A block that keeps the source's lines with or without a <pre> around it, and the box the
+       popups are placed in. A page that would rather wrap sets white-space: pre-wrap. */
+    position: relative;
+    display: block;
+    white-space: pre;
     font-variant-ligatures: contextual;
   }
 
@@ -55,7 +60,6 @@
   }
 
   .lt-ident {
-    position: relative;
     border-radius: 2px;
     cursor: help;
   }
@@ -89,15 +93,16 @@
   }
 
   /* The popups of renderHtml({ popups: true }): shown while the identifier is hovered or
-     focused, so a page without script still shows types. */
+     focused, so a page without script still shows types. With no block inset a popup stays under
+     the line of its identifier; it starts at the block's edge and is no wider than the block, so
+     it never runs off the side of the page. */
   .lt-popup {
     position: absolute;
-    inset-block-start: calc(100% + 4px);
     inset-inline-start: 0;
     z-index: 1;
     display: none;
     inline-size: max-content;
-    max-inline-size: min(40rem, 90vw);
+    max-inline-size: min(40rem, 100%);
     padding: 6px 8px;
     border: 1px solid var(--lt-popup-border);
     border-radius: 6px;

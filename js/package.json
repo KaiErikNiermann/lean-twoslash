@@ -5,6 +5,9 @@
   "description": "Lean source annotated by Lean itself (tokens, hover types, docs, messages), as twoslash-protocol nodes or highlighted HTML",
   "license": "UNLICENSED",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
