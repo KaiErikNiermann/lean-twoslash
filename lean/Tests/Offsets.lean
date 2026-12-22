@@ -12,5 +12,9 @@ open LeanTwoslash
 
 #guard firstParagraph "  First line\n  goes on.\n\n  Second paragraph." == "First line goes on."
 
+-- The end-of-file atom has no text and gives no token.
+#guard (tokensOf ByteArray.empty
+  (.atom (.original "".toRawSubstring ⟨0⟩ "".toRawSubstring ⟨0⟩) "")).isEmpty
+
 -- A comment after a symbol, and a nested block comment.
 #guard (commentsIn "x -- c\n/- a /- b -/ -/ y".toUTF8 0 23).toList == [(2, 6), (7, 22)]

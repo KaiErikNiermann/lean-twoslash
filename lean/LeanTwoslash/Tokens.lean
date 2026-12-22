@@ -72,8 +72,11 @@ partial def tokensOf (bytes : ByteArray) (stx : Syntax) (whole : Option TokenKin
     let whole := whole <|> wholeKind? k
     args.foldl (fun acc a => tokensOf bytes a whole acc) acc
   | .atom (.original leading pos trailing endPos) val =>
-    blanks trailing ((blanks leading acc).push
-      { start := pos.byteIdx, stop := endPos.byteIdx, kind := whole.getD (atomKind val) })
+    let acc := blanks leading acc
+    -- The end of the file is an atom without text: no token.
+    let acc := if pos == endPos then acc else
+      acc.push { start := pos.byteIdx, stop := endPos.byteIdx, kind := whole.getD (atomKind val) }
+    blanks trailing acc
   | .ident (.original leading _ trailing _) .. => blanks trailing (blanks leading acc)
   | _ => acc
 where
