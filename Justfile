@@ -25,6 +25,14 @@ test-lean:
 test-lean-versions +versions:
     scripts/lean-versions.sh {{ versions }}
 
+# Annotate the docs site's examples (Tour.lean has an error on purpose, so exit 1 is expected)
+docs-examples: build-lean
+    for name in Basic Tour; do (cd lean && lake env .lake/build/bin/lean-twoslash "../examples/$name.lean") > "docs/src/lib/examples/$name.json" || [[ $? == 1 ]]; done
+
+# Fail when the committed example annotations are not what the extractor gives now
+docs-examples-check: docs-examples
+    git diff --exit-code -- docs/src/lib/examples
+
 # Print the annotation of a Lean file as JSON
 annotate file:
     cd lean && lake env .lake/build/bin/lean-twoslash "$(realpath "{{ file }}")"
@@ -51,7 +59,7 @@ lint-js:
 # --- Combined ---
 
 # Everything the pre-push hook runs
-check: test-lean lint-js test-js docs-check
+check: test-lean lint-js test-js docs-examples-check docs-check
 
 # --- Distribution ---
 

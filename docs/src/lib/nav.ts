@@ -23,17 +23,17 @@ export const NAV: readonly NavSection[] = [
       {
         title: 'Introduction',
         path: '/',
-        summary: 'What the library is for, and where to go next.',
+        summary: 'What lean-twoslash is for, and where to go next.',
       },
       {
         title: 'Installation',
         path: '/docs/installation',
-        summary: 'Install the package and import it.',
+        summary: 'Required versions, and how to add both halves.',
       },
       {
         title: 'Quickstart',
         path: '/docs/quickstart',
-        summary: 'A first working example, from import to result.',
+        summary: 'From a Lean file to code with hover types.',
       },
     ],
   },
@@ -41,15 +41,49 @@ export const NAV: readonly NavSection[] = [
     title: 'Guide',
     pages: [
       {
-        title: 'Writing pages',
-        path: '/docs/guide/writing-pages',
-        summary:
-          'How a page of this site is written: Markdown, notes, code blocks and tables.',
+        title: 'Annotating Lean',
+        path: '/docs/guide/annotating',
+        summary: 'The executable for files and the #twoslash command.',
+      },
+      {
+        title: 'Rendering',
+        path: '/docs/guide/rendering',
+        summary: 'DOM, HTML string or Shiki, in your own colours.',
+      },
+      {
+        title: 'The format',
+        path: '/docs/guide/format',
+        summary: 'The JSON both halves share.',
       },
       {
         title: 'Contributing',
         path: '/docs/guide/contributing',
-        summary: 'Run the site locally, and the checks it has to pass.',
+        summary: 'Set up a checkout, and the checks to pass.',
+      },
+    ],
+  },
+  {
+    title: 'Examples',
+    pages: [
+      {
+        title: 'Basic',
+        path: '/docs/examples/basic',
+        summary: 'The stylesheet and popups, with nothing added.',
+      },
+      {
+        title: 'Styled',
+        path: '/docs/examples/styled',
+        summary: 'Own colours, a type panel and the messages.',
+      },
+    ],
+  },
+  {
+    title: 'Motivation',
+    pages: [
+      {
+        title: 'Why not Verso or SubVerso',
+        path: '/docs/motivation',
+        summary: 'Why this package exists, and what it gives up.',
       },
     ],
   },

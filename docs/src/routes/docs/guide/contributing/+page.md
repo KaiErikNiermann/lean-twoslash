@@ -1,34 +1,24 @@
 ---
 title: Contributing
-description: Run the site locally, and the checks it has to pass.
+description: Set up a checkout, and the checks it has to pass.
 ---
 
 # Contributing
 
-The library lives in `js/` of [its repository](https://github.com/KaiErikNiermann/lean-twoslash) and this site in `docs/`. Say here how to set up the library itself and which checks it runs; the sections below cover the site.
-
-## Running the site
-
-The site's tasks are in `docs/docs.just`, which the repository's Justfile imports:
+The extractor is in `lean/`, the JS package in `js/` and this site in `docs/`. You need [elan](https://github.com/leanprover/elan), pnpm, Poetry (for the site's lint) and [just](https://just.systems/).
 
 ```bash
-pnpm install          # the library and the site's packages
-just docs-lint-venv   # semgrep for the site's lint, once
-just docs             # dev server with live reload
+just setup   # JS dependencies, and semgrep for the site's lint
+just check   # everything the pre-push hook runs
+just docs    # this site, with live reload on port 5181
 ```
 
-The dev server runs at `http://localhost:5181`. It builds the library first, since the site reads its types.
+| Recipe | Does |
+| --- | --- |
+| `just test-lean` | builds the Lean tests (`#guard` and `#guard_msgs` files) |
+| `just test-lean-versions 4.27.0` | builds and tests under other toolchains |
+| `just fixture` | regenerates the JS tests' fixture from `examples/Fixture.lean` |
+| `just docs-examples` | regenerates the annotations of this site's examples |
+| `just docs-check` | type-checks, lints and builds this site |
 
-## Checks
-
-`just docs-check` runs what the site must pass before a push:
-
-- `svelte-check` over the site's TypeScript and Svelte, with warnings as errors.
-- Prettier, then ESLint with typescript-eslint, sonarjs, unicorn and security, and `@eslint/css` for the stylesheets.
-- Stylelint, which requires every colour, size and spacing to come from a token in `src/styles/tokens.css`.
-- semgrep with the rules in `.semgrep/`, for styling rules that live in markup.
-- The static build, which fails on a link or #fragment that leads nowhere, a snippet that does not compile or a TypeDoc warning.
-
-## Publishing
-
-`just docs-build-pages` builds the site as GitHub Pages serves it, under `/lean-twoslash`, and `just docs-preview` serves the last build.
+The TypeScript snippets on this site are compiled against the package when the site is built, so a renamed export fails the build.

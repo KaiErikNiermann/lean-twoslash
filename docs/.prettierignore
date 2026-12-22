@@ -9,3 +9,4 @@ static
 *.md
 # pnpm writes its own lockfile; a site that installs on its own has one here.
 pnpm-lock.yaml
+src/lib/examples/*.json

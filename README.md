@@ -4,7 +4,9 @@ Lean source annotated by Lean itself, for web pages: every token's kind, every i
 
 - `lean/`: the extractor, a Lean library and executable (Lean v4.36.0).
 - `js/`: the `lean-twoslash` TS package: reads the format, renders highlighted code with hover types as DOM or HTML, or hands twoslash-protocol nodes to Shiki.
-- `docs/why-not-verso.md`: why this exists next to Verso and SubVerso, and what it gives up.
+- `docs/`: the documentation site (`just docs`): installation, quickstart, guide, examples, API reference, and [why this exists next to Verso and SubVerso](docs/src/routes/docs/motivation/+page.md).
+
+The extractor needs Lean 4.27.0 or later (tested up to 4.38.0-rc2), and the package Node 20 or later.
 
 ## The format
 
@@ -58,4 +60,4 @@ const code = renderDom(parseAnnotation(JSON.parse(text)));
 
 ## Development
 
-`just check` runs the Lean tests, the JS typecheck, lint and format check, and the JS tests; the pre-push hook runs it. `just fixture` regenerates the JS tests' fixture from `examples/Fixture.lean`. `just vendor PROJECT` packs the JS package into `PROJECT/vendor/` for a `file:` dependency.
+`just setup` installs the dependencies. `just check` runs the Lean tests, the JS typecheck, lint and format check, the JS tests and the docs site's checks; the pre-push hook runs it. `just fixture` regenerates the JS tests' fixture from `examples/Fixture.lean`. `just vendor PROJECT` packs the JS package into `PROJECT/vendor/` for a `file:` dependency.

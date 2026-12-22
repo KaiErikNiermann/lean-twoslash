@@ -1,33 +1,48 @@
 ---
 title: Quickstart
-description: A first working example, from import to result.
+description: From a Lean file to highlighted code with hover types.
 ---
 
 # Quickstart
 
-This page walks through one complete use of lean-twoslash: import it, call it, and look at what comes back. Replace the example below with the shortest program that does something useful with the library.
+This takes one Lean file to a block of highlighted code whose identifiers show their types. It assumes both halves are [installed](/docs/installation).
 
-## 1. Import the package
+## 1. Write some Lean
 
-```ts
-import * as lib from 'lean-twoslash';
+```lean
+/-- Twice `n`. -/
+def double (n : Nat) : Nat := n + n
 
-const exported: readonly string[] = Object.keys(lib);
-console.log(exported);
+theorem double_eq (n : Nat) : double n = 2 * n := by
+  unfold double
+  omega
 ```
 
-This block is type-checked against the library when the site is built, so a renamed export or a changed signature fails the build instead of shipping a broken example. Hover a name in it to see its type.
-
-## 2. Run it
+## 2. Annotate it
 
 ```bash
-node example.ts
+lake env lean-twoslash Double.lean > double.json
 ```
 
-Node 22.18 and later run a TypeScript file directly when it uses only erasable syntax; otherwise compile it first or use a bundler.
+The executable elaborates the file and prints one JSON object with its tokens, hovers and messages. It exits with 1 when the file has errors, and still prints the annotation.
 
-## 3. Next steps
+## 3. Draw it
 
-- [Installation](/docs/installation) covers the supported runtimes and the entry points.
-- [Writing pages](/docs/guide/writing-pages) explains how to add a page like this one.
-- The [API reference](/api) lists every export with its signature and doc comment.
+In a build script, render the annotation to an HTML string. With `popups`, each type shows on hover and keyboard focus without any script on the page:
+
+```ts
+import { readFileSync, writeFileSync } from "node:fs";
+import { parseAnnotation, renderHtml } from "lean-twoslash";
+
+const annotation = parseAnnotation(JSON.parse(readFileSync("double.json", "utf8")));
+writeFileSync("double.html", `<pre>${renderHtml(annotation, { popups: true })}</pre>`);
+```
+
+Include `lean-twoslash/lean-twoslash.css` on the page. Its colours follow the page's `color-scheme`, so set `color-scheme: light dark` to get the dark ones for readers who prefer them.
+
+The result is the [basic example](/docs/examples/basic).
+
+## Next
+
+- [Annotating Lean](/docs/guide/annotating): the executable and the `#twoslash` command.
+- [Rendering](/docs/guide/rendering): the DOM and Shiki renderers, and your own colours.

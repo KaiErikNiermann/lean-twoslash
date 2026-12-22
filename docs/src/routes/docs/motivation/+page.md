@@ -1,3 +1,8 @@
+---
+title: Why not Verso or SubVerso
+description: Why this package exists next to Verso and SubVerso, and what it gives up.
+---
+
 # Why not Verso or SubVerso
 
 lean-twoslash annotates Lean source with what Lean itself reports: token kinds, the type of every identifier, the constant it names with its docstring, and the messages. Verso, with its highlighter SubVerso, already does this for Lean documentation. This page records why this package exists anyway, and what it costs.
