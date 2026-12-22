@@ -1,5 +1,4 @@
-import Lean.Elab.InfoTree
-import Lean.Elab.InfoTree.Util
+import Lean.Elab.Frontend
 import Lean.PrettyPrinter
 import Lean.DocString
 import LeanTwoslash.Schema
