@@ -13,9 +13,9 @@
 
 <section class="flex flex-col gap-6 pt-6">
   <h1 class="font-mono text-2xl font-semibold tracking-tight">{site.name}</h1>
-  <p class="max-w-(--measure) text-lg text-ink-dim">{site.description}</p>
+  <p class="text-lg text-ink-dim">{site.description}</p>
   <!-- eslint-disable-next-line svelte/no-at-html-tags -- highlighted at build time from the site's install command -->
-  <div class="max-w-(--measure)">{@html data.install}</div>
+  <div>{@html data.install}</div>
   <div class="flex flex-wrap gap-3">
     <a
       href={resolve('/docs/quickstart')}
