@@ -19,6 +19,10 @@ build-lean:
 test-lean:
     cd lean && lake build Tests
 
+# Build and test the extractor under other toolchains, e.g. just test-lean-versions 4.27.0 4.37.1
+test-lean-versions +versions:
+    scripts/lean-versions.sh {{ versions }}
+
 # Print the annotation of a Lean file as JSON
 annotate file:
     cd lean && lake env .lake/build/bin/lean-twoslash "$(realpath "{{ file }}")"
