@@ -61,3 +61,7 @@ const code = renderDom(parseAnnotation(JSON.parse(text)));
 ## Development
 
 `just setup` installs the dependencies; the checks also need elan, Poetry, `jq` and `shellcheck`. `just check` runs the linters, the Lean and JS tests, the checks that the committed annotations are what the extractor gives, and the docs site's checks; the pre-push hook and CI run it. `just fixture` regenerates the JS tests' fixture from `examples/Fixture.lean`. `just vendor PROJECT` packs the JS package into `PROJECT/vendor/` for a `file:` dependency. `just release minor` bumps the version, checks, tags and pushes; the tag's workflow drafts a GitHub release with the package tarball, and `just gh-release NOTES.md` publishes it.
+
+## Licence
+
+[MIT](LICENSE)

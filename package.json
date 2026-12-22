@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "Workspace root: the package is in js/, the docs site in docs/",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "devDependencies": {
     "jscpd": "^5.4.3"
