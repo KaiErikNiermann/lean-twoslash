@@ -19,13 +19,13 @@ Neither half is published to a registry yet. Both are installed from a checkout 
 
 ## Requirements
 
-| Needed | Version | For |
-| --- | --- | --- |
-| Lean | 4.27.0 or later, installed through [elan](https://github.com/leanprover/elan) | the extractor |
-| Node | 20 or later | the JS package in a build script or a server |
-| Browsers | Chrome and Edge 123, Firefox 120, Safari 17.5 | the stylesheet's colours (`light-dark()`) |
-| `twoslash-protocol` | 0.3.9 or a later 0.3 | installed with the JS package |
-| Shiki, `@shikijs/twoslash` | 4.x | optional, only to [draw with Shiki](/docs/guide/rendering#with-shiki) |
+| Needed | Version |
+| --- | --- |
+| Lean, for the extractor | 4.27.0 or later, installed through [elan](https://github.com/leanprover/elan) |
+| Node, for the JS package | 20 or later |
+| Browsers, for the stylesheet's colours | Chrome and Edge 123, Firefox 120, Safari 17.5 |
+| `twoslash-protocol` | 0.3.9 or a later 0.3; installed with the package |
+| Shiki and `@shikijs/twoslash` | 4.x; only to [draw with Shiki](/docs/guide/rendering#with-shiki) |
 
 The extractor needs no Lake packages: no Mathlib, no Batteries. The script alone, without the stylesheet, runs from Chrome 110, Firefox 115 and Safari 16.
 

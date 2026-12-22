@@ -20,9 +20,9 @@ lean-twoslash annotates Lean source with what Lean itself reports: token kinds, 
 
 ## Costs, measured
 
-- Output size: `examples/Fixture.lean` (424 bytes, a definition, a theorem by induction, two examples) gives 5,772 bytes of JSON, 1,347 gzipped (lean-twoslash 0.1.0, Lean v4.36.0, 2026-12-16).
+- Output size: `examples/Fixture.lean` (424 bytes, a definition, a theorem by induction, two examples) gives 5,730 bytes of JSON, 1,329 gzipped (lean-twoslash 0.1.0, Lean v4.36.0, 2026-12-22).
 - For comparison, a study of SubVerso on six category-theory theorems (SubVerso at `892d6dc`, Lean v4.35.0, 2026-12-12) measured 11-20 kB of JSON per theorem, of which about four fifths were docstrings of brackets, keywords, operators and delimiters. Those are the parts a page that wants types does not need. The two samples are not the same source, so the ratio is a rough one.
-- Page side: `js/dist` is 12,301 bytes, 4,172 gzipped; the stylesheet 2,990 bytes.
+- Page side: `js/dist` is 12,301 bytes, 4,172 gzipped; the stylesheet 3,360 bytes.
 
 ## What lean-twoslash gives up
 
