@@ -18,6 +18,9 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
+
+    /* A long path or identifier breaks rather than widening a phone page. */
+    overflow-wrap: break-word;
   }
 
   .prose h1 {
