@@ -34,7 +34,7 @@ An identifier that failed to elaborate gets no hover; its error is a diagnostic.
 
 | Where | How |
 | --- | --- |
-| A file, ahead of time | `lake env lean-twoslash FILE.lean` prints the JSON of the whole file; exit 1 when it has errors |
+| A file, ahead of time | `lake env lean-twoslash FILE.lean` prints the JSON of the whole file; exit 1 when it has errors, 2 when there is no annotation (a usage error, an unreadable file) |
 | A running Lean (a REPL, an editor) | `import LeanTwoslash`, then `#twoslash <command>` logs the annotation of that command as an info message |
 
 Both need the toolchain of `lean/lean-toolchain`. Elaborating Lean runs its code (`#eval`, macros), so annotate untrusted source only inside a sandbox.
@@ -60,4 +60,4 @@ const code = renderDom(parseAnnotation(JSON.parse(text)));
 
 ## Development
 
-`just setup` installs the dependencies. `just check` runs the Lean tests, the JS typecheck, lint and format check, the JS tests and the docs site's checks; the pre-push hook runs it. `just fixture` regenerates the JS tests' fixture from `examples/Fixture.lean`. `just vendor PROJECT` packs the JS package into `PROJECT/vendor/` for a `file:` dependency.
+`just setup` installs the dependencies. `just check` runs the linters, the Lean and JS tests, the checks that the committed annotations are what the extractor gives, and the docs site's checks; the pre-push hook and CI run it. `just fixture` regenerates the JS tests' fixture from `examples/Fixture.lean`. `just vendor PROJECT` packs the JS package into `PROJECT/vendor/` for a `file:` dependency. `just release minor` bumps the version, checks, tags and pushes; the tag's workflow drafts a GitHub release with the package tarball, and `just gh-release NOTES.md` publishes it.

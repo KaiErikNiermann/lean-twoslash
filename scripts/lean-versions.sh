@@ -6,6 +6,8 @@
 set -uo pipefail
 cd "$(git rev-parse --show-toplevel)" || exit
 [[ $# -gt 0 ]] || { echo "usage: scripts/lean-versions.sh VERSION... (e.g. 4.36.0)" >&2; exit 2; }
+# Without jq both sides of the fixture comparison are empty, and equal.
+command -v jq > /dev/null || { echo "scripts/lean-versions.sh needs jq" >&2; exit 2; }
 root=$PWD/.scratch/lean-versions
 # shellcheck disable=SC2016  # $t is jq's variable
 normal='del(.lean) | .tokens |= reduce .[] as $t ([];
@@ -21,6 +23,7 @@ for v in "$@"; do
         echo "$v: FAIL (build), see $dir/build.log"; failed=1; continue
     fi
     tests=ok
+    scripts/test-cli.sh "$dir/lean" > "$dir/cli.log" 2>&1 || tests=FAIL
     (cd "$dir/lean" && lake build Tests) > "$dir/test.log" 2>&1 || tests=FAIL
     (cd "$dir/lean" && lake env .lake/build/bin/lean-twoslash ../examples/Fixture.lean) > "$dir/fixture.json"
     fixture=ok

@@ -20,11 +20,16 @@ def annotateFile (path : System.FilePath) : IO Annotation := do
   initSearchPath (← findSysroot)
   unsafe enableInitializersExecution
   let opts := Elab.async.set {} false
-  let (env, messages) ← processHeader header opts messages inputCtx
-  let commandState := { Command.mkState env messages opts with infoState.enabled := true }
+  let (env, headerMessages) ← processHeader header opts messages inputCtx
+  -- `processCommands` returns only what the commands logged and drops the messages it is given
+  -- (Lean v4.36.0, `Lean/Elab/Frontend.lean:113`), so the header's (an import that does not
+  -- resolve, a syntax error) are kept here.
+  let commandState := { Command.mkState env {} opts with infoState.enabled := true }
   let s ← IO.processCommands inputCtx parserState commandState
   let cmdState := s.commandState
+  -- Not `input`: the parser reads it with `\r\n` as `\n`, and the offsets are into that.
+  let source := inputCtx.fileMap.source
   annotate inputCtx.fileMap (#[header] ++ s.commands) cmdState.infoState.trees.toArray
-    cmdState.messages.toList 0 input.utf8ByteSize
+    (headerMessages.toList ++ cmdState.messages.toList) 0 source.utf8ByteSize
 
 end LeanTwoslash
