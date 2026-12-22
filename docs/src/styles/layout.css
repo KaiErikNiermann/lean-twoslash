@@ -68,6 +68,13 @@
     font-size: var(--code-size);
   }
 
+  /* A chip broken over two lines keeps its padding on both pieces. */
+  @supports (box-decoration-break: clone) {
+    .prose :where(code, kbd) {
+      box-decoration-break: clone;
+    }
+  }
+
   .prose kbd {
     border: var(--hairline);
   }
@@ -84,12 +91,21 @@
   .prose .table-scroll {
     max-inline-size: 100%;
     overflow: auto;
+
+    /* Room for an overlay scrollbar, which would cover the last row. */
+    padding-block-end: var(--space-3);
   }
 
   .prose table {
     border-collapse: collapse;
     font-size: var(--text-sm);
     line-height: var(--text-sm--line-height);
+  }
+
+  /* Three columns or more keep a readable width and scroll on a phone,
+     instead of squeezing to a word a line. */
+  .prose table:has(th:nth-child(3)) {
+    min-inline-size: var(--table-min);
   }
 
   .prose :where(th, td) {

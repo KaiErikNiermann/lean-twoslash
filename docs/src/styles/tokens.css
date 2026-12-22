@@ -97,6 +97,9 @@
     /* The type panel of the styled example. */
     --panel-height: 7rem;
 
+    /* The narrowest a table of three or more columns is drawn. */
+    --table-min: 36rem;
+
     --palette-width: min(36rem, 100vw - 2rem);
     --palette-top: 12vh;
     --palette-blur: 4px;

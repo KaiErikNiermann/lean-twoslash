@@ -1,6 +1,6 @@
 # Answers for the svelte-docs-template; `copier update` reads them. Change
 # an answer with `copier update --data key=value`, never by hand.
-_commit: 87bdb3d
+_commit: 8e19547
 _src_path: /home/appulsauce/Projects/web-tooling/svelte-docs-template
 package_name: lean-twoslash
 project_name: lean-twoslash
