@@ -1,0 +1,28 @@
+rules:
+  # Lean's text (code, types, docstrings, messages) is untrusted markup: the DOM renderer adds it
+  # as text nodes and the HTML one through escapeHtml.
+  - id: lean-twoslash-no-markup-sink
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      Add Lean's text as text nodes (renderDom) or through escapeHtml (renderHtml): this parses a
+      string as markup, so code or a type with `<` in it becomes elements.
+    pattern-either:
+      - pattern: $EL.innerHTML = $X
+      - pattern: $EL.outerHTML = $X
+      - pattern: $EL.insertAdjacentHTML(...)
+      - pattern: $DOC.write(...)
+  # One reading of the annotation for every renderer (js/src/segments.ts), so two of them cannot
+  # disagree on what is where.
+  - id: lean-twoslash-renderer-reads-segments
+    languages: [typescript]
+    severity: ERROR
+    message: >-
+      Draw from segments(ann), not from the annotation's own arrays: they can overlap, and
+      segments is the one place that decides which run wins.
+    paths:
+      exclude: ["annotation.ts", "segments.ts", "nodes.ts"]
+    pattern-either:
+      - pattern: $ANN.tokens
+      - pattern: $ANN.hovers
+      - pattern: $ANN.diagnostics

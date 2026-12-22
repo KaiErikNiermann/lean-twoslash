@@ -1,0 +1,9 @@
+{
+  "threshold": 0,
+  "reporters": ["console"],
+  "path": ["js/src", "js/test"],
+  "ignore": ["**/fixtures/**"],
+  "format": ["typescript"],
+  "minLines": 6,
+  "minTokens": 60
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The gate: Lean tests, JS typecheck, lint, format and tests.
+# The gate: what CI runs, less the other Lean versions.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 just check
