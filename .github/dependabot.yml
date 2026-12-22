@@ -1,0 +1,38 @@
+version: 2
+updates:
+  # The workspace root's lockfile covers js/ and docs/.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    ignore:
+      # typescript-eslint 8 peers on typescript <6.1.0.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+    groups:
+      twoslash:
+        patterns: ["twoslash", "twoslash-*", "@shikijs/*", "shiki"]
+      svelte:
+        patterns: ["svelte", "svelte-check", "@sveltejs/*", "vite"]
+      lint:
+        patterns: ["eslint", "eslint-*", "@eslint/*", "typescript-eslint", "stylelint", "stylelint-*", "prettier", "prettier-*"]
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
+
+  - package-ecosystem: pip
+    directory: /docs/.lint
+    schedule:
+      interval: weekly
+      day: monday
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      github-actions:
+        patterns: ["*"]
