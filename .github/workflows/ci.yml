@@ -29,7 +29,9 @@ jobs:
       js: ${{ steps.filter.outputs.js }}
       docs: ${{ steps.filter.outputs.docs }}
       # Job conditions cannot read env, so the run-everything case is an output.
-      all: ${{ github.event_name == 'workflow_dispatch' || github.event.before == '0000000000000000000000000000000000000000' }}
+      # Only a push has `before`: on a pull request it is null, and null == '000...0' holds,
+      # since both compare as the number 0.
+      all: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.event.before == '0000000000000000000000000000000000000000') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         # Credentials stay for this job: paths-filter fetches the commit before
