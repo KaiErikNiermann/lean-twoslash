@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { JSDOM } from "jsdom";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -114,8 +114,8 @@ const annotations: fc.Arbitrary<Annotation> = fc
   );
 
 describe("rendering", () => {
-  it("keeps the code exactly: segments, DOM and HTML", () => {
-    fc.assert(
+  it("keeps the code exactly: segments, DOM and HTML", async () => {
+    await fc.assert(
       fc.property(annotations, (ann) => {
         expect(
           segments(ann)
@@ -131,8 +131,8 @@ describe("rendering", () => {
     );
   });
 
-  it("gives every hover exactly one focusable run", () => {
-    fc.assert(
+  it("gives every hover exactly one focusable run", async () => {
+    await fc.assert(
       fc.property(annotations, (ann) => {
         const runs = segments(ann).filter((s) => s.hover !== undefined);
         expect(new Set(runs.map((s) => s.hover)).size).toBe(runs.length);
